@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>♕𝓱𝓸𝔁𝔂𝓰𝓮𝓷𓀠 — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --white: #ffffff;
+            --off-white: #f5f5f7;
+            --light: #e8e8ed;
+            --mid: #aeaeb2;
+            --dark: #1c1c1e;
+            --black: #000000;
+            --glass-light: rgba(255,255,255,0.72);
+            --glass-border: rgba(255,255,255,0.45);
+            --radius-pill: 999px;
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+        }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            background: var(--off-white);
+            color: var(--dark);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        .cursor-ring {
+            width: 36px; height: 36px;
+            border: 1.5px solid var(--black);
+            border-radius: 50%;
+            position: fixed; top: 0; left: 0;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s cubic-bezier(0.34,1.56,0.64,1), height 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.2s, opacity 0.2s;
+            mix-blend-mode: multiply;
+        }
+        .cursor-dot {
+            width: 5px; height: 5px;
+            background: var(--black);
+            border-radius: 50%;
+            position: fixed; top: 0; left: 0;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s ease, opacity 0.2s;
+        }
+        .cursor-ring.hover { width: 60px; height: 60px; border-color: var(--dark); opacity: 0.6; }
+        .cursor-ring.click { width: 20px; height: 20px; }
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 100;
+            display: flex; align-items: center; gap: 0;
+            background: var(--glass-light);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 0.5px solid var(--glass-border);
+            border-radius: var(--radius-pill);
+            padding: 8px 8px 8px 20px;
+            box-shadow: 0 4px 32px rgba(0,0,0,0.08), inset 0 0.5px 0 rgba(255,255,255,0.9);
+            animation: nav-in 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+        @keyframes nav-in {
+            from { opacity: 0; transform: translateX(-50%) translateY(-16px) scale(0.95); }
+            to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+        }
+        .nav-name { font-size: 14px; font-weight: 500; color: var(--dark); letter-spacing: -0.01em; margin-right: 20px; }
+        .nav-links { display: flex; gap: 2px; list-style: none; }
+        .nav-links a {
+            display: block; padding: 7px 16px; border-radius: var(--radius-pill);
+            font-size: 13px; font-weight: 500; color: var(--dark); text-decoration: none;
+            transition: background 0.2s; letter-spacing: -0.01em;
+        }
+        .nav-links a:hover { background: rgba(0,0,0,0.06); }
+        .nav-links a.active { background: var(--black); color: var(--white); }
+        .page { display: none; animation: page-in 0.5s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+        .page.active { display: block; }
+        @keyframes page-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+            padding: 120px 24px 80px; position: relative;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 0%, transparent 80%);
+            pointer-events: none;
+        }
+        .hero-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3.5rem, 10vw, 8rem); font-weight: 400; line-height: 0.95;
+            letter-spacing: -0.03em; color: var(--black); margin-bottom: 1.5rem;
+            animation: fade-up 0.7s 0.35s both;
+        }
+        .hero-name em { font-style: italic; color: var(--mid); }
+        .hero-desc {
+            font-size: 1rem; color: var(--mid); font-weight: 400; max-width: 320px;
+            margin: 0 auto 3rem; animation: fade-up 0.7s 0.45s both;
+        }
+        .hero-actions {
+            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+            animation: fade-up 0.7s 0.55s both;
+        }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--black); color: var(--white);
+            padding: 14px 28px; border-radius: var(--radius-pill);
+            font-size: 14px; font-weight: 500; text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+            border: none; cursor: none; font-family: inherit;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.22); }
+        .btn-secondary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--glass-light); color: var(--dark);
+            padding: 14px 28px; border-radius: var(--radius-pill);
+            font-size: 14px; font-weight: 500; text-decoration: none;
+            transition: transform 0.2s, background 0.2s;
+            border: 0.5px solid var(--glass-border); backdrop-filter: blur(20px);
+            cursor: none; font-family: inherit;
+        }
+        .btn-secondary:hover { transform: translateY(-2px); background: var(--white); }
+        .scroll-indicator {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            animation: fade-up 0.7s 0.9s both;
+        }
+        .scroll-track { width: 1px; height: 48px; background: var(--light); border-radius: 1px; overflow: hidden; position: relative; }
+        .scroll-thumb { width: 1px; height: 50%; background: var(--dark); border-radius: 1px; animation: scroll-anim 1.8s ease-in-out infinite; }
+        @keyframes scroll-anim {
+            0% { transform: translateY(-100%); opacity: 0; }
+            30% { opacity: 1; } 70% { opacity: 1; }
+            100% { transform: translateY(200%); opacity: 0; }
+        }
+        .home-preview { max-width: 1000px; margin: 0 auto; padding: 0 24px 80px; }
+        .home-preview-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; font-weight: 400; color: var(--mid); letter-spacing: -0.01em; margin-bottom: 20px; }
+        .preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .preview-card {
+            border-radius: var(--radius-lg); overflow: hidden; background: var(--light);
+            aspect-ratio: 4/3; position: relative; cursor: none;
+            transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .preview-card:hover { transform: scale(1.02); }
+        .preview-card img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.3s; filter: saturate(0.9); }
+        .preview-card:hover img { filter: saturate(1); }
+        .preview-card-empty {
+            background: var(--glass-light); border: 1px dashed var(--light);
+            display: flex; align-items: center; justify-content: center; color: var(--mid); font-size: 12px;
+        }
+        .works-page { padding: 120px 24px 80px; max-width: 1000px; margin: 0 auto; }
+        .page-header { margin-bottom: 3rem; }
+        .page-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); font-weight: 500; margin-bottom: 8px; }
+        .page-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.05; }
+        .works-count { font-size: 13px; color: var(--mid); margin-top: 8px; }
+        .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .work-card {
+            border-radius: var(--radius-xl); overflow: hidden; background: var(--glass-light);
+            backdrop-filter: blur(40px); border: 0.5px solid var(--glass-border);
+            box-shadow: 0 4px 32px rgba(0,0,0,0.06);
+            transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.3s; cursor: none;
+        }
+        .work-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+        .work-card.featured { grid-column: span 2; }
+        .work-card-img { aspect-ratio: 16/9; overflow: hidden; background: var(--light); position: relative; }
+        .work-card.featured .work-card-img { aspect-ratio: 16/8; }
+        .work-card-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.3s; filter: saturate(0.9);
+        }
+        .work-card:hover .work-card-img img { transform: scale(1.04); filter: saturate(1.05); }
+        .work-card-img-placeholder {
+            width: 100%; height: 100%; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 8px; color: var(--mid);
+            font-size: 12px; background: var(--light);
+        }
+        .work-card-img-placeholder-icon {
+            width: 40px; height: 40px; background: rgba(0,0,0,0.06);
+            border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 18px;
+        }
+        .work-card-body { padding: 20px 22px 22px; }
+        .work-card-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mid); font-weight: 500; margin-bottom: 6px; }
+        .work-card-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 6px; }
+        .work-card-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+        .about-page { padding: 120px 24px 80px; max-width: 900px; margin: 0 auto; }
+        .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; margin-top: 3rem; }
+        .about-card {
+            background: var(--glass-light); backdrop-filter: blur(40px) saturate(180%);
+            border: 0.5px solid var(--glass-border); border-radius: var(--radius-xl);
+            padding: 40px; box-shadow: 0 4px 48px rgba(0,0,0,0.06), inset 0 0.5px 0 rgba(255,255,255,0.95);
+        }
+        .about-card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); font-weight: 500; margin-bottom: 16px; }
+        .about-card-title { font-family: 'DM Serif Display', serif; font-size: 2.2rem; font-weight: 400; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.025em; }
+        .about-card-text { font-size: 14px; color: var(--mid); line-height: 1.8; }
+        .about-side { display: flex; flex-direction: column; gap: 14px; }
+        .stat-pill {
+            background: var(--glass-light); backdrop-filter: blur(40px);
+            border: 0.5px solid var(--glass-border); border-radius: var(--radius-lg);
+            padding: 20px 24px; display: flex; align-items: baseline; gap: 10px;
+            box-shadow: 0 2px 24px rgba(0,0,0,0.05), inset 0 0.5px 0 rgba(255,255,255,0.9);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stat-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.09); }
+        .stat-num { font-family: 'DM Serif Display', serif; font-size: 2.5rem; font-weight: 400; line-height: 1; letter-spacing: -0.04em; }
+        .stat-label { font-size: 13px; color: var(--mid); font-weight: 400; }
+        .skills-section { margin-top: 40px; }
+        .skills-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; font-weight: 400; letter-spacing: -0.025em; margin-bottom: 20px; }
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag {
+            background: var(--glass-light); backdrop-filter: blur(20px);
+            border: 0.5px solid var(--glass-border); border-radius: var(--radius-pill);
+            padding: 8px 16px; font-size: 13px; font-weight: 500; color: var(--dark);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .skill-tag:hover { background: var(--dark); color: var(--white); transform: translateY(-1px); }
+        .contact-section {
+            margin-top: 40px; background: var(--dark); border-radius: var(--radius-xl);
+            padding: 40px; color: var(--white);
+        }
+        .contact-title { font-family: 'DM Serif Display', serif; font-size: 2rem; font-weight: 400; letter-spacing: -0.025em; margin-bottom: 8px; }
+        .contact-sub { font-size: 14px; color: var(--mid); margin-bottom: 24px; }
+        .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .contact-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.1); border: 0.5px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-pill); padding: 10px 20px;
+            font-size: 13px; font-weight: 500; color: var(--white); text-decoration: none;
+            transition: background 0.2s; cursor: none;
+        }
+        .contact-link:hover { background: rgba(255,255,255,0.18); }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 200; display: none;
+            align-items: center; justify-content: center; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox-bg {
+            position: absolute; inset: 0; background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+        }
+        .lightbox-content {
+            position: relative; z-index: 1; max-width: 90vw; max-height: 90vh;
+            border-radius: var(--radius-xl); overflow: hidden;
+            box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+        }
+        .lightbox-content img { max-width: 90vw; max-height: 90vh; object-fit: contain; display: block; }
+        .lightbox-close {
+            position: absolute; top: 20px; right: 20px; z-index: 2;
+            width: 36px; height: 36px; background: var(--glass-light);
+            backdrop-filter: blur(20px); border: 0.5px solid var(--glass-border);
+            border-radius: 50%; cursor: none; font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-close:hover { background: var(--white); }
+        footer { padding: 60px 24px; text-align: center; border-top: 0.5px solid var(--light); margin-top: 40px; }
+        .footer-name { font-family: 'DM Serif Display', serif; font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 8px; }
+        .footer-sub { font-size: 12px; color: var(--mid); letter-spacing: 0.06em; text-transform: uppercase; }
+        @keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal {
+            opacity: 0; transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 700px) {
+            .works-grid, .preview-grid { grid-template-columns: repeat(2, 1fr); }
+            .work-card.featured { grid-column: span 2; }
+            .about-grid { grid-template-columns: 1fr; }
+            nav { padding: 8px; }
+            .nav-name { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<nav>
+    <span class="nav-name">♕𝓱𝓸𝔁𝔂𝓰𝓮𝓷𓀠</span>
+    <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+        <li><a href="#" onclick="showPage('works')" data-page="works">Works</a></li>
+        <li><a href="#" onclick="showPage('about')" data-page="about">À propos</a></li>
+    </ul>
+</nav>
+
+<div id="page-home" class="page active">
+    <section class="hero">
+        <h1 class="hero-name">♕𝓱𝓸𝔁𝔂𝓰𝓮𝓷<em>𓀠</em></h1>
+        <p class="hero-desc">Scripts FiveM — interfaces soignées, systèmes robustes.</p>
+        <div class="hero-actions">
+            <button class="btn-primary" onclick="showPage('works')">Voir mes créations <span>↗</span></button>
+            <button class="btn-secondary" onclick="showPage('about')">À propos</button>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-track"><div class="scroll-thumb"></div></div>
+        </div>
+    </section>
+
+    <div class="home-preview reveal">
+        <div class="home-preview-title">Derniers projets</div>
+        <div class="preview-grid" id="homePreviewGrid"></div>
+    </div>
+
+    <footer>
+        <div class="footer-name">♕𝓱𝓸𝔁𝔂𝓰𝓮𝓷𓀠</div>
+        <div class="footer-sub">FiveM · Portfolio</div>
+    </footer>
+</div>
+
+<div id="page-works" class="page">
+    <div class="works-page">
+        <div class="page-header reveal">
+            <div class="page-label">Portfolio</div>
+            <h2 class="page-title">Works</h2>
+            <div class="works-count" id="worksCount">— projets</div>
+        </div>
+        <div class="works-grid" id="worksGrid"></div>
+    </div>
+    <footer>
+        <div class="footer-name">♕𝓱𝓸𝔁𝔂𝓰𝓮𝓷𓀠</div>
+        <div class="footer-sub">FiveM · Portfolio</div>
+    </footer>
+</div>
+
+<div id="page-about" class="page">
+    <div class="about-page">
+        <div class="page-header reveal">
+            <div class="page-label">Qui suis-je</div>
+            <h2 class="page-title">À propos</h2>
+        </div>
+        <div class="about-grid reveal">
+            <div class="about-card">
+                <div class="about-card-label">À propos</div>
+                <h3 class="about-card-title">Développeur<br>FiveM</h3>
+                <p class="about-card-text">Je crée des interfaces et des systèmes pour serveurs FiveM. Mon premier projet, un script banking complet, reflète mon approche : clean, fonctionnel, et soigné jusqu'au moindre détail.</p>
+            </div>
+            <div class="about-side">
+                <div class="stat-pill"><span class="stat-num">04</span><span class="stat-label">Script vendus</span></div>
+                <div class="stat-pill"><span class="stat-num">∞</span><span class="stat-label">En développement</span></div>
+                <div class="stat-pill"><span class="stat-num">ALL</span><span class="stat-label">Framework</span></div>
+            </div>
+        </div>
+        <div class="skills-section reveal">
+            <h3 class="skills-title">Compétences</h3>
+            <div class="skills-grid">
+                <span class="skill-tag">Lua</span><span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">HTML / CSS</span><span class="skill-tag">ESX Framework</span>
+                <span class="skill-tag">QBCore</span><span class="skill-tag">UI Design</span>
+                <span class="skill-tag">FiveM</span><span class="skill-tag">NUI</span>
+            </div>
+        </div>
+        <div class="contact-section reveal">
+            <h3 class="contact-title">Me contacter</h3>
+            <p class="contact-sub">Pour des commandes, collaborations ou simplement discuter.</p>
+            <div class="contact-links">
+                <a href="https://discord.gg/RxqzxpRV48" target="_blank" class="contact-link">Discord ↗</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-name">♕𝓱𝓸𝔁𝔂𝓰𝓮𝓷𓀠</div>
+        <div class="footer-sub">FiveM · Portfolio</div>
+    </footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+    <div class="lightbox-bg" id="lightboxBg"></div>
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <div class="lightbox-content">
+        <img id="lightboxImg" src="" alt="">
+    </div>
+</div>
+
+<script>
+    const PROJECTS = [
+        {
+            title: "Banking System",
+            tag: "ESX · Interface",
+            desc: "Système bancaire complet avec UI soignée et animations fluides.",
+            img: "./banking.jpg",
+            featured: true
+        },
+
+        {
+            title: "Loading Screen",
+            tag: "Standalone",
+            desc: "Ecran de chargement fluide, stylé et soyeux.",
+            img: "./loading.jpg",
+            featured: true
+        },
+
+        {
+            title: "Interact",
+            tag: "Standalone",
+            desc: "Script d'interaction miimaliste, simple et épuré. ",
+            img: "./interact.jpg",
+            featured: true
+        },
+
+        {
+            title: "HUD",
+            tag: "ESX/QBCORE",
+            desc: "Hud simple et complet.",
+            img: "./hud.jpg",
+            featured: true
+        },
+    ];
+
+    const ring = document.getElementById('cursorRing');
+    const dot  = document.getElementById('cursorDot');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.left = mx + 'px';
+        dot.style.top  = my + 'px';
+    });
+
+    document.addEventListener('mousedown', () => ring.classList.add('click'));
+    document.addEventListener('mouseup',   () => ring.classList.remove('click'));
+
+    (function animateRing() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        ring.style.left = rx + 'px';
+        ring.style.top  = ry + 'px';
+        requestAnimationFrame(animateRing);
+    })();
+
+    function addHover(els) {
+        els.forEach(el => {
+            el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+            el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+        });
+    }
+
+    function showPage(name) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + name).classList.add('active');
+
+        document.querySelectorAll('.nav-links a').forEach(a => {
+            a.classList.toggle('active', a.dataset.page === name);
+        });
+
+        document.querySelectorAll('#page-' + name + ' .reveal').forEach(el => {
+            el.classList.remove('visible');
+            setTimeout(() => el.classList.add('visible'), 80);
+        });
+
+        window.scrollTo(0, 0);
+        bindHoverTargets();
+        return false;
+    }
+
+    function buildProjectCard(proj) {
+        const isFeatured = proj.featured ? 'work-card featured' : 'work-card';
+        const imgContent = proj.img
+            ? `<img src="${proj.img}" alt="${proj.title}" loading="lazy">`
+            : `<div class="work-card-img-placeholder">
+                   <div class="work-card-img-placeholder-icon">🖼</div>
+                   <span>Image à venir</span>
+               </div>`;
+
+        const card = document.createElement('div');
+        card.className = isFeatured;
+        card.innerHTML = `
+            <div class="work-card-img">${imgContent}</div>
+            <div class="work-card-body">
+                <div class="work-card-tag">${proj.tag || ''}</div>
+                <div class="work-card-title">${proj.title}</div>
+                <div class="work-card-desc">${proj.desc || ''}</div>
+            </div>
+        `;
+
+        if (proj.img) {
+            card.querySelector('img').addEventListener('click', () => openLightbox(proj.img));
+        }
+
+        return card;
+    }
+
+    function buildPreviewCard(proj) {
+        const div = document.createElement('div');
+        div.className = proj.img ? 'preview-card' : 'preview-card preview-card-empty';
+        if (proj.img) {
+            div.innerHTML = `<img src="${proj.img}" alt="${proj.title}" loading="lazy">`;
+            div.addEventListener('click', () => openLightbox(proj.img));
+        } else {
+            div.textContent = proj.title || '—';
+        }
+        return div;
+    }
+
+    function renderProjects() {
+        const worksGrid  = document.getElementById('worksGrid');
+        const previewGrid = document.getElementById('homePreviewGrid');
+
+        worksGrid.querySelectorAll('.work-card').forEach(c => c.remove());
+        previewGrid.innerHTML = '';
+
+        PROJECTS.forEach((proj, i) => {
+            worksGrid.appendChild(buildProjectCard(proj));
+            if (i < 3) previewGrid.appendChild(buildPreviewCard(proj));
+        });
+
+        for (let i = PROJECTS.length; i < 3; i++) {
+            const ph = document.createElement('div');
+            ph.className = 'preview-card preview-card-empty';
+            ph.textContent = '—';
+            previewGrid.appendChild(ph);
+        }
+
+        const count = PROJECTS.length;
+        document.getElementById('worksCount').textContent =
+            count + ' projet' + (count !== 1 ? 's' : '');
+
+        bindHoverTargets();
+    }
+
+    const lightbox       = document.getElementById('lightbox');
+    const lightboxImg    = document.getElementById('lightboxImg');
+    const lightboxBg     = document.getElementById('lightboxBg');
+    const lightboxClose  = document.getElementById('lightboxClose');
+
+    function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxBg.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+
+    function observeReveals() {
+        document.querySelectorAll('.reveal').forEach(r => revealObserver.observe(r));
+    }
+
+    function bindHoverTargets() {
+        addHover(document.querySelectorAll('a, button, .work-card, .preview-card, .stat-pill, .skill-tag, .contact-link, .lightbox-close'));
+    }
+
+    window.addEventListener('load', () => {
+        renderProjects();
+        observeReveals();
+        bindHoverTargets();
+
+        document.querySelectorAll('#page-home .reveal').forEach(el => {
+            setTimeout(() => el.classList.add('visible'), 300);
+        });
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', e => e.preventDefault());
+    });
+</script>
+</body>
+</html>
